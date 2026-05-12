@@ -1,0 +1,28 @@
+# Large data files (430MB)
+data/
+node_modules/
+output/
+logs/
+screenshots/
+指标库/
+生成模板库/
+百度文库资料/
+references/
+knowledge_base/
+
+# OS files
+.DS_Store
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# Temp files
+*.tmp
+*.bak
+
+# Python virtual env
+.venv/
+venv/
