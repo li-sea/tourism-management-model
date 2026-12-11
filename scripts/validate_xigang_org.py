@@ -105,6 +105,24 @@ def main() -> None:
         )
         assert "到岗时间：待定" in requirements
         assert not any(code in requirements for code in ("招聘优先级", "P0", "P1", "P2"))
+        title = str(worksheet.cell(row, 4).value or "")
+        if title != "翻译":
+            language_line = next(
+                (
+                    line
+                    for line in lines
+                    if line.startswith("2、语言：")
+                ),
+                "",
+            )
+            if (
+                "主管" in title
+                or "负责人" in title
+                or title == "票务游客专员"
+            ):
+                assert "中文、柬埔寨语" in language_line
+            else:
+                assert "基础中文、基础英语" in language_line
         common_duty_count += 1
 
     for sheet in workbook.worksheets:
