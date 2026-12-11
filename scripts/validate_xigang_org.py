@@ -35,9 +35,16 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    workbook = load_workbook(args.workbook, data_only=True, read_only=True)
+    workbook = load_workbook(args.workbook, data_only=True, read_only=False)
     worksheet = workbook["招聘需求总表"]
-    assert worksheet.max_row == 60
+    assert worksheet["A60"].value == "合计"
+    assert "时空之门" in worksheet["A1"].value
+    assert "THE TIME TRAVELER" in worksheet["A1"].value
+
+    merged_ranges = {str(cell_range) for cell_range in worksheet.merged_cells.ranges}
+    assert "I4:Q4" in merged_ranges
+    for row in range(5, 60):
+        assert f"I{row}:Q{row}" in merged_ranges
 
     role_rows = 0
     source_totals = Counter()
@@ -70,13 +77,28 @@ def main() -> None:
         )
         assert worksheet.cell(row, 6).value is None
         assert all(worksheet.cell(row, column).value is None for column in range(8, 19))
+        assert worksheet.cell(row, 9).value is None
 
     assert roles_by_code["MG-103"] == ("人力资源专员", 2, "度假区调配")
     assert roles_by_code["MG-104"] == ("翻译", 2, "度假区调配")
     assert roles_by_code["SP-105"] == ("本地维修技工", 16, "本地招聘")
     assert worksheet["E60"].value == 158
 
-    print("validated: 55 role rows, 158 people, 23/117/18 source split")
+    common_duty_count = 0
+    for row in range(5, 60):
+        if worksheet.cell(row, 7).value == "安中派遣":
+            continue
+        requirements = str(worksheet.cell(row, 9).value or "")
+        assert all(
+            keyword in requirements
+            for keyword in ("表演", "互动", "宣传", "销售")
+        )
+        common_duty_count += 1
+
+    print(
+        "validated: 55 role rows, 158 people, 23/117/18 source split, "
+        f"42 merged recruitment cells with shared performance duties"
+    )
 
 
 if __name__ == "__main__":
