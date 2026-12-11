@@ -116,10 +116,20 @@ def main() -> None:
     assert "第一批通用培训" in task_text("ST16-餐饮运营")
     assert "第二至三批岗位技能" in task_text("ST16-餐饮运营")
     assert "开荒清洁" in task_text("ST16-餐饮运营")
+    assert "票务系统" not in task_text("ST05-票务游客组")
+    assert "闸机" not in task_text("ST05-票务游客组")
+    assert "票务系统端到端测试" in task_text("ST11-信息部")
+    assert "票务系统并发" in task_text("ST11-信息部")
+    assert "设备出厂资料" in task_text("ST09-设备管理")
+    assert "竣工图" in task_text("ST10-工程部")
+    assert "广播、票务、监控、网络、服务器和终端资料接收" in task_text(
+        "ST11-信息部"
+    )
 
     print(
         "validated: 16 color-coded ST sheets, product/food split, "
-        "department-specific flows, three pressure tests and 2027-04-10 soft opening"
+        "department-specific flows, information-system ownership, "
+        "three pressure tests and 2027-04-10 soft opening"
     )
 
 
