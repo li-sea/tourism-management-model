@@ -90,12 +90,21 @@ def main() -> None:
             continue
         requirements = str(worksheet.cell(row, 9).value or "")
         lines = requirements.splitlines()
-        assert len(lines) == 4
-        assert [line[:2] for line in lines] == ["1、", "2、", "3、", "4、"]
+        assert len(lines) == 6
+        assert [line[:2] for line in lines] == [
+            "1、",
+            "2、",
+            "3、",
+            "4、",
+            "5、",
+            "6、",
+        ]
         assert all(
             keyword in requirements
             for keyword in ("表演", "互动", "宣传", "销售")
         )
+        assert "到岗时间：待定" in requirements
+        assert not any(code in requirements for code in ("招聘优先级", "P0", "P1", "P2"))
         common_duty_count += 1
 
     for sheet in workbook.worksheets:
@@ -108,7 +117,7 @@ def main() -> None:
 
     print(
         "validated: 55 role rows, 158 people, 23/117/18 source split, "
-        "42 four-section merged recruitment cells with shared performance duties"
+        "42 six-section merged recruitment cells with arrival time"
     )
 
 
