@@ -80,11 +80,11 @@ def main() -> None:
         assert sheet["A5"].value is not None
 
     water_tasks = {
-        str(workbook["ST06-水乐园"].cell(row, 4).value)
+        str(workbook["ST06-水乐园"].cell(row, 5).value)
         for row in range(6, workbook["ST06-水乐园"].max_row + 1)
     }
     land_tasks = {
-        str(workbook["ST07-陆乐园"].cell(row, 4).value)
+        str(workbook["ST07-陆乐园"].cell(row, 5).value)
         for row in range(6, workbook["ST07-陆乐园"].max_row + 1)
     }
     assert any("2027-03-20水乐园压力测试" in task for task in water_tasks)
