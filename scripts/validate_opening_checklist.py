@@ -92,9 +92,34 @@ def main() -> None:
     assert any("2027-03-27陆乐园压力测试" in task for task in land_tasks)
     assert any("2027-04-03水陆联合压力测试" in task for task in land_tasks)
 
+    def task_text(sheet_name: str) -> str:
+        sheet = workbook[sheet_name]
+        return "\n".join(
+            str(sheet.cell(row, 5).value or "")
+            for row in range(6, sheet.max_row + 1)
+        )
+
+    brand_tasks = task_text("ST03-品牌与数字")
+    performance_tasks = task_text("ST04-演艺部")
+    ticket_tasks = task_text("ST05-票务游客组")
+    product_tasks = task_text("ST15-商品运营")
+    food_tasks = task_text("ST16-餐饮运营")
+
+    assert "场地、设备、资产" not in brand_tasks
+    assert "厂家资料" not in brand_tasks
+    assert "场地、设备、资产" not in ticket_tasks
+    assert "演艺定位" in performance_tasks
+    assert "票种、票价" in ticket_tasks
+    assert "商品定位" in product_tasks
+    assert "餐饮定位" in food_tasks
+    assert "试菜" in food_tasks
+    assert "第一批通用培训" in task_text("ST16-餐饮运营")
+    assert "第二至三批岗位技能" in task_text("ST16-餐饮运营")
+    assert "开荒清洁" in task_text("ST16-餐饮运营")
+
     print(
         "validated: 16 color-coded ST sheets, product/food split, "
-        "three pressure tests and 2027-04-10 soft opening"
+        "department-specific flows, three pressure tests and 2027-04-10 soft opening"
     )
 
 
